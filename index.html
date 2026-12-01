@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Сеанс — демо-афиша камерного кинотеатра с выбором мест.">
+  <title>Сеанс — камерный кинотеатр</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="wrap header">
+    <a class="brand" href="#top"><span aria-hidden="true">✦</span> Сеанс</a>
+    <nav aria-label="Разделы"><a href="#films">Афиша</a><a href="#halls">Наши залы</a></nav>
+  </header>
+  <main id="top">
+    <section class="wrap hero" aria-labelledby="title">
+      <div>
+        <p class="label">Камерный кинотеатр</p>
+        <h1 id="title">Увидимся<br>в кино<span>.</span></h1>
+        <p class="intro">Три истории на большом экране. Выберите время, загляните в зал и найдите своё место.</p>
+        <a class="button" href="#films">Смотреть афишу</a>
+      </div>
+      <figure><img src="coast.jpg" alt="Героиня стоит на берегу у туманного моря" fetchpriority="high"><figcaption>Сейчас в афише · «Там, где тихо»</figcaption></figure>
+    </section>
+    <section id="films" class="wrap section" aria-labelledby="films-title">
+      <div class="section-head"><h2 id="films-title">Афиша</h2><p>Время начала указано по Москве</p></div>
+      <div id="dates" class="dates" role="group" aria-label="Дата сеанса"></div>
+      <div id="films-list" class="films"></div>
+      <noscript>Включите JavaScript, чтобы выбрать дату и посмотреть места в зале.</noscript>
+    </section>
+    <section id="halls" class="halls section" aria-labelledby="halls-title">
+      <div class="wrap">
+        <h2 id="halls-title">Наши залы</h2>
+        <div class="hall-grid">
+          <article><img src="sage.jpg" alt="Зал с зелёными креслами и светлыми стенами" loading="lazy"><div><h3>Шалфей</h3><p>48 мест · 6 рядов</p></div></article>
+          <article><img src="rose.jpg" alt="Камерный зал с розовыми креслами" loading="lazy"><div><h3>Розовый</h3><p>30 мест · 5 рядов</p></div></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="#top"><span aria-hidden="true">✦</span> Сеанс</a><p>Демонстрационный проект. Фильмы, сеансы и занятость мест вымышлены.</p></footer>
+  <dialog id="session-dialog" aria-labelledby="session-title">
+    <div class="dialog-body">
+      <form method="dialog" class="close-form"><button class="close" aria-label="Закрыть">×</button></form>
+      <div class="session-heading">
+        <div><p class="label">Выбор мест</p><h2 id="session-title"></h2><p id="session-details"></p></div>
+        <img id="session-photo" alt="">
+      </div>
+      <div class="screen">Экран</div>
+      <div id="seat-map" class="seat-area" role="group" aria-label="Схема зала"></div>
+      <ul class="legend"><li><span></span> Свободно</li><li><span class="taken">×</span> Занято</li><li><span class="chosen">✓</span> Выбрано</li></ul>
+    </div>
+    <div class="summary" aria-live="polite">
+      <div><strong id="total">Выберите места</strong><p id="selection">Цена указана за одно место</p></div>
+      <button id="clear" class="text-button" type="button" disabled>Сбросить</button>
+    </div>
+  </dialog>
+  <template id="film-template">
+    <article class="film">
+      <img class="poster" alt="">
+      <div class="film-body"><p class="film-meta"></p><h3></h3><p class="film-summary"></p><div class="times"></div></div>
+    </article>
+  </template>
+</body>
+</html>
